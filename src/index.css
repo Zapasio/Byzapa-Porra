@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Tokens simples para look futbol */
+@layer theme {
+  @theme default {
+    --color-pitch-700: #0f3b1f;
+    --color-pitch-600: #145a2a;
+    --color-pitch-500: #1b7a38;
+    --color-night: #0b1220;
+    --color-brand: #3b82f6;      /* azul brillante */
+    --color-accent: #f59e0b;     /* dorado/árbitro */
+    --radius-2xl: 1rem;
+  }
+}
+
+/* Utilidades pequeñas */
+@layer utilities {
+  .pitch {
+    background: radial-gradient(60% 60% at 50% 40%, var(--color-pitch-600), var(--color-pitch-700));
+  }
+  .pitch-lines {
+    background-image:
+      linear-gradient(transparent 95%, rgba(255,255,255,.35) 0),
+      linear-gradient(90deg, transparent 95%, rgba(255,255,255,.35) 0);
+    background-size: 100% 48px, 48px 100%;
+    mask-image: radial-gradient(circle at 50% 50%, black 60%, transparent 75%);
+  }
+  .ball {
+    width: 56px; height: 56px; border-radius: 9999px;
+    box-shadow: 0 10px 20px rgba(0,0,0,.35);
+    background:
+      radial-gradient(circle at 30% 30%, #fff 0 28px, #111 29px 30px, #fff 31px),
+      conic-gradient(from 0deg, #111 0 36deg, #fff 36deg 72deg, #111 72deg 108deg, #fff 108deg 144deg, #111 144deg 180deg, #fff 180deg 216deg, #111 216deg 252deg, #fff 252deg 288deg, #111 288deg 324deg, #fff 324deg 360deg);
+    animation: kick 4s ease-in-out infinite;
+  }
+  @keyframes kick {
+    0%,100% { transform: translateX(0) translateY(0) rotate(0deg); }
+    25%     { transform: translateX(140px) translateY(-8px) rotate(80deg); }
+    50%     { transform: translateX(0) translateY(0) rotate(160deg); }
+    75%     { transform: translateX(-140px) translateY(-8px) rotate(240deg); }
+  }
+}
